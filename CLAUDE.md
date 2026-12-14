@@ -1484,3 +1484,25 @@ Not done (major upgrades, each needs its own branch and testing): vite 8 +
 @vitejs/plugin-react 6, vitest 5, jsdom 31, TypeScript 7, @types/node 26, and
 driver.js 1.8 -> 1.14 (pinned exactly on purpose; re-check the tour if bumped).
 Build, 134 tests and lint pass (known warning only); `npm ci` verified on npm 10.
+
+### 2026-12-15 - Vite 6 -> 8 (with @vitejs/plugin-react 4 -> 6)
+*(branch `feature/vite-8`, not yet merged)*
+
+`vite` `^8.4.3`, `@vitejs/plugin-react` `^6.3.1` (v6 requires Vite 8). No config
+change was needed: `vite.config.ts` has no `esbuild`/`rollupOptions` settings,
+and vitest 4.1.12 and @tailwindcss/vite 4.3.5 already accept Vite 8 (one deduped
+Vite 8.4.3 in the tree). Vite 8 bundles with Rolldown, so `npm run build` takes
+~140 ms instead of ~1 s; the output size is about the same (one ~540 kB JS chunk,
+same >500 kB warning as before).
+
+**Node floor raised:** Vite 8 needs Node `^20.19.0 || >=22.12.0`, so
+`package.json#engines` now says exactly that (was `^18 || ^20 || >=22`), and the
+README's Node sections drop Node 18. Render's `NODE_VERSION` 22.13.0 already
+qualifies.
+
+Lockfile generated with `npx npm@11 install` (npm 10.9.9 bug, see the previous
+entry); a fresh `npm install` under npm 10, which is what Render runs, works.
+Build, 134 tests, lint (known warning only), `npm audit` 0. **Verified in
+Chrome** on the Vite 8 dev server: loaded `CLEAN-STYLES.docx`, "+ Defaults",
+selected preview text, Mash it into `Normal_User` (count 0x -> 1x, progress 14
+-> 15 of 19, Undo enabled), no console errors.
