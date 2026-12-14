@@ -1463,3 +1463,24 @@ docs/walkthrough needed nothing. `npm run build`, `npm test` (134/134) and
 pass. Not checked visually in Chrome this time (the browser extension was
 disconnected); the served CSS was confirmed to contain the new rules. MIDI
 Boss keeps the same block in its `src/theme.css` - keep the two in sync.
+
+### 2026-12-15 - Dependency update (in-range), 6 audit advisories cleared
+*(branch `feature/deps-update-2026-12`)*
+
+Bumped everything to the latest version in its current major: react/react-dom
+19.3.1, jszip 3.10.2, tailwindcss + @tailwindcss/vite 4.3.5, vite 6.4.6,
+vitest 4.1.12, oxlint 1.98.0, @types/node 24.19.5, @types/react 19.3.4,
+@types/react-dom 19.3.0. The lockfile was regenerated, which also pulled
+patched transitive deps. `npm audit` went from 6 advisories (2 moderate, 4 high:
+vite, @vitest/mocker, happy-dom, ws, source-map-js) to 0.
+
+*Gotcha:* npm 10.9.9 (bundled with Homebrew node@22) crashes with `Cannot read
+properties of null (reading 'edgesOut')` while resolving vitest's optional peer
+set, for `npm update`, `npm install <pkg>` and even a lockfile-free install. The
+lockfile was generated with `npx npm@11 install`; plain `npm ci` on npm 10 then
+installs from it fine.
+
+Not done (major upgrades, each needs its own branch and testing): vite 8 +
+@vitejs/plugin-react 6, vitest 5, jsdom 31, TypeScript 7, @types/node 26, and
+driver.js 1.8 -> 1.14 (pinned exactly on purpose; re-check the tour if bumped).
+Build, 134 tests and lint pass (known warning only); `npm ci` verified on npm 10.
