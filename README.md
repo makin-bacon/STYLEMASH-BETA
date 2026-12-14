@@ -8,7 +8,7 @@ You need **Node.js** and **npm** installed to run this project. If you already h
 
 ### Installing Node.js
 
-StyleMash needs a current LTS release of Node — **Node 18, 20, or 22+**. (An odd-numbered release like Node 19, 21, or 23 will hit dependency issues — see [Troubleshooting](#troubleshooting).)
+StyleMash needs a current LTS release of Node — **Node 20.19+ or 22.12+** (Node 18 is too old for the build tool, Vite 8). (An odd-numbered release like Node 21 or 23 will hit dependency issues — see [Troubleshooting](#troubleshooting).)
 
 Check what you already have:
 
@@ -27,7 +27,7 @@ If that fails, or shows an unsupported version, install Node with one of these:
   nvm use --lts
   ```
 
-Confirm it worked by re-running `node --version` — you should see `v18.x`, `v20.x`, or `v22.x` (or higher).
+Confirm it worked by re-running `node --version` — you should see `v20.19` or later, or `v22.12` or later.
 
 ## Install and run
 
@@ -86,7 +86,7 @@ Run these from the project folder:
 ## Troubleshooting
 
 **`npm install` or `npm run dev` fails with an `EBADENGINE` warning or "Cannot find native binding" error.**
-This usually means Node is on an unsupported odd-numbered version (e.g. 19, 21, 23). Switch to an LTS version (18, 20, or 22+; see [Installing Node.js](#installing-nodejs) above), then reinstall cleanly:
+This usually means Node is on an unsupported odd-numbered version (e.g. 21, 23) or an older one (18). Switch to Node 20.19+ or 22.12+ (see [Installing Node.js](#installing-nodejs) above), then reinstall cleanly:
 ```bash
 rm -rf node_modules package-lock.json
 npm install
